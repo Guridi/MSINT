@@ -1,0 +1,56 @@
+COMO COLOCAR TUS IMAGENES DE AVIONES
+====================================
+
+Una carpeta por clase. El nombre de la carpeta ES la etiqueta que aparecera en
+las graficas y en la matriz de confusion.
+
+    data/
+      boeing_737/     foto_001.jpg  foto_002.jpg  ...
+      airbus_a320/    foto_001.jpg  ...
+      cessna_172/     foto_001.jpg  ...
+
+Las tres carpetas de ejemplo ya estan creadas: renombralas o borralas y crea las
+tuyas. Puedes usar cualquier numero de clases (minimo 2).
+
+
+ALTERNATIVA: particion ya hecha por ti
+--------------------------------------
+Si prefieres decidir tu mismo que imagenes van a entrenamiento y cuales a
+prueba, usa esta estructura y el programa la respetara tal cual:
+
+    data/
+      train/
+        boeing_737/   ...
+        airbus_a320/  ...
+      test/
+        boeing_737/   ...
+        airbus_a320/  ...
+
+Si NO existen las carpetas train/ y test/, el programa separa automaticamente
+el 20 % de las imagenes para prueba.
+
+
+REQUISITOS DE LAS IMAGENES
+--------------------------
+- Formatos: .jpg  .jpeg  .png  .bmp  .gif  .webp
+- Tamano: cualquiera. El programa las redimensiona a 96x96 pixeles.
+- Cantidad recomendada: al menos 100 imagenes por clase (minimo util ~50).
+  Con muy pocas imagenes el modelo memoriza y la matriz de confusion no
+  refleja nada real.
+- Procura un numero parecido de imagenes en cada clase.
+
+
+DE DONDE SACAR IMAGENES
+-----------------------
+- Kaggle: buscar "aircraft classification", "military aircraft detection",
+  "FGVC-Aircraft".
+- FGVC-Aircraft (Universidad de Oxford): 10.000 imagenes, 100 modelos de avion.
+- Planespotters.net o JetPhotos, respetando siempre sus terminos de uso.
+
+
+PROBAR SIN IMAGENES
+-------------------
+Para verificar que todo funciona antes de conseguir las fotos:
+
+    python generar_demo.py
+    python clasificador_aviones.py --datos data_demo --epocas 15

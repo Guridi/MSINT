@@ -1,0 +1,21 @@
+# Datos de demostracion generados automaticamente
+data_demo/
+
+# Modelos entrenados (pesan mucho para un repositorio)
+*.keras
+*.h5
+
+# Entornos virtuales de Python
+.venv/
+venv/
+
+# Cache de Python
+__pycache__/
+*.py[cod]
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db

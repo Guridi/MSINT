@@ -1,0 +1,13 @@
+# Dependencias del clasificador de imagenes de aviones.
+#
+# Instalacion con pip (dentro de un entorno virtual):
+#     python -m venv .venv && source .venv/bin/activate.fish
+#     pip install -r requirements.txt
+#
+# En Arch / CachyOS es mas sencillo usar los paquetes del repositorio oficial:
+#     sudo pacman -S python-tensorflow python-matplotlib python-numpy python-pillow
+
+tensorflow>=2.16
+numpy>=1.24
+matplotlib>=3.7
+pillow>=10.0
