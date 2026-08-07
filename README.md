@@ -1,7 +1,8 @@
-# Clasificación de imágenes de aviones con una red neuronal
+# ¿Es un avión o no? Detector de aviones con una red neuronal
 
 Trabajo de redes neuronales: se adapta el ejercicio de MNIST visto en clase a un
-conjunto propio de **imágenes de aviones**, usando TensorFlow y Keras.
+problema propio. En vez de reconocer dígitos, la red decide si una fotografía
+**es un avión o no lo es**, usando TensorFlow y Keras.
 
 Todo el código está en un solo archivo: **[clasificador_aviones.ipynb](clasificador_aviones.ipynb)**
 
@@ -11,34 +12,35 @@ Todo el código está en un solo archivo: **[clasificador_aviones.ipynb](clasifi
 
 ### 1. Poner las imágenes en la carpeta `data`
 
-Una subcarpeta por cada tipo de avión. **El nombre de la subcarpeta es la
-etiqueta** que aprenderá la red:
+Solo dos carpetas, y ya están creadas:
 
 ```
 data/
-    boeing_737/     foto1.jpg   foto2.jpg   ...
-    airbus_a320/    foto1.jpg   foto2.jpg   ...
-    cessna_172/     foto1.jpg   foto2.jpg   ...
+    avion/       fotos de aviones de cualquier tipo
+    no_avion/    fotos de cualquier otra cosa (carros, gatos, casas, personas...)
 ```
 
-Esas tres carpetas ya están creadas como ejemplo: se pueden renombrar o borrar y
-crear las que se necesiten. Funciona con cualquier número de clases (mínimo 2) y
-las imágenes pueden tener cualquier tamaño, porque el notebook las ajusta solo.
+**Las dos reglas que importan:**
 
-**Cuántas imágenes hacen falta:** al menos 100 por clase. Con menos de ~50 la red
-memoriza las fotos en vez de aprender, y los resultados no significan nada.
-Conviene que todas las clases tengan una cantidad parecida de imágenes.
+1. **Misma cantidad en las dos carpetas.** Si pones 500 aviones y 50 de otras
+   cosas, la red aprende a contestar "avión" siempre y aun así acierta el 90 %.
+   El *accuracy* sale altísimo y el modelo no sirve. El notebook te avisa si una
+   carpeta tiene más del doble que la otra.
+2. **Que `no_avion` sea variado.** Si solo pones gatos, la red aprende a
+   distinguir avión de gato. Con un carro no sabrá qué hacer. Mezcla vehículos,
+   animales, edificios, personas, objetos.
 
-**Dónde conseguirlas:** en Kaggle buscando *"aircraft classification"* o
-*"military aircraft detection"*, o el conjunto **FGVC-Aircraft** de la
-Universidad de Oxford (10 000 imágenes de 100 modelos de avión).
+Al menos 100 imágenes por carpeta. Con menos de ~50 la red memoriza en vez de
+aprender. Cualquier tamaño y formato: el notebook las ajusta solas.
+
+Más detalles en [data/LEEME.txt](data/LEEME.txt).
 
 ### 2. Abrir y ejecutar el notebook
 
-Desde VS Code se abre directamente. Desde la terminal:
+Desde VS Code se abre directamente. Necesitas el kernel de Python:
 
 ```bash
-jupyter notebook clasificador_aviones.ipynb
+sudo pacman -S python-ipykernel
 ```
 
 Después se ejecutan todas las celdas en orden, de arriba abajo.
@@ -47,7 +49,7 @@ Después se ejecutan todas las celdas en orden, de arriba abajo.
 
 ## Qué hace el notebook
 
-| Celda | Tarea del enunciado |
+| Sección | Tarea del enunciado |
 |---|---|
 | 1 | Cargar el conjunto de datos |
 | 2 | Mostrar 10 imágenes de entrenamiento con su etiqueta |
@@ -57,8 +59,9 @@ Después se ejecutan todas las celdas en orden, de arriba abajo.
 | 6 | Evaluar con el conjunto de prueba y mostrar *Accuracy* y *Loss* |
 | 7 | Mostrar 20 imágenes aleatorias con el valor real y el predicho |
 | 8 | Calcular y mostrar la matriz de confusión |
+| 9 | Probar el modelo con una foto nueva |
 
-Las figuras se guardan automáticamente en la carpeta `resultados`:
+Las figuras se guardan solas en `resultados`:
 
 - `1_imagenes_entrenamiento.png`
 - `2_graficas_entrenamiento.png`
@@ -67,11 +70,18 @@ Las figuras se guardan automáticamente en la carpeta `resultados`:
 
 Sirven directamente como las capturas que pide la entrega.
 
+### La sección 9: probar con una foto cualquiera
+
+Es la parte que mejor demuestra que el modelo funciona. Copias una foto junto al
+notebook, pones su nombre en `RUTA_IMAGEN` y te dice **SÍ ES UN AVIÓN** o
+**NO ES UN AVIÓN** con el porcentaje de seguridad. Ideal para probar con un
+gato, un carro o lo que sea.
+
 ---
 
 ## Configuración
 
-En la segunda celda del notebook se pueden cambiar estos valores:
+En la celda de configuración se pueden cambiar estos valores:
 
 ```python
 CARPETA_DATOS = "data"    # carpeta donde estan las imagenes
@@ -81,17 +91,34 @@ EPOCAS = 20               # cuantas veces la red repasa todas las imagenes
 BATCH_SIZE = 32           # cuantas imagenes procesa a la vez
 ```
 
-Si el *accuracy* sale bajo, lo que más ayuda es conseguir más fotos de cada
-clase. También se puede subir `EPOCAS` o aumentar `ANCHO` y `ALTO` a 128.
+Si el *accuracy* sale bajo, lo que más ayuda es conseguir más fotos y más
+variadas en `no_avion`. También se puede subir `EPOCAS` o poner `ANCHO` y `ALTO`
+en 128.
+
+---
+
+## Usarlo en Google Colab
+
+El mismo notebook funciona en Colab sin cambios. La primera celda detecta sola
+dónde se está ejecutando.
+
+1. Comprime la carpeta de imágenes: `zip -r data.zip data`
+2. Sube el notebook a [colab.research.google.com](https://colab.research.google.com)
+3. Activa la GPU: `Entorno de ejecución` → `Cambiar tipo de entorno de ejecución` → **GPU**
+4. Ejecuta la primera celda y elige el `data.zip`
+5. Ejecuta el resto
+
+Para bajar las figuras: panel izquierdo → icono de carpeta → `resultados` →
+clic derecho → `Descargar`.
 
 ---
 
 ## Requisitos
 
-Ya están instalados en este equipo:
+Ya instalados en este equipo, salvo el kernel:
 
 ```bash
-sudo pacman -S python-tensorflow python-numpy python-matplotlib python-pillow
+sudo pacman -S python-tensorflow python-numpy python-matplotlib python-pillow python-ipykernel
 ```
 
 En otra máquina, con Python 3.10–3.13: `pip install -r requirements.txt`
@@ -117,15 +144,12 @@ porque el programa no da ningún error.
 
 ---
 
-## Archivo extra (no forma parte de la entrega)
+## Contenido del repositorio
 
-`generar_demo.py` crea imágenes sintéticas de tres tipos de avión para poder
-probar el notebook sin tener fotos reales todavía:
-
-```bash
-python generar_demo.py           # crea la carpeta data_demo/
-```
-
-Después hay que cambiar `CARPETA_DATOS = "data_demo"` en el notebook. Con estas
-imágenes de prueba el modelo llega al 100 % de acierto, lo que confirma que todo
-el proceso funciona correctamente.
+| Archivo | Qué es |
+|---|---|
+| `clasificador_aviones.ipynb` | Todo el trabajo: código, explicaciones y resultados |
+| `data/avion/` y `data/no_avion/` | Las imágenes |
+| `resultados/` | Figuras que genera el notebook, para las capturas |
+| `README.md` | Este archivo |
+| `requirements.txt` | Dependencias, por si se ejecuta en otra máquina |

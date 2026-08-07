@@ -1,56 +1,53 @@
-COMO COLOCAR TUS IMAGENES DE AVIONES
-====================================
+COMO PONER LAS IMAGENES
+=======================
 
-Una carpeta por clase. El nombre de la carpeta ES la etiqueta que aparecera en
-las graficas y en la matriz de confusion.
-
-    data/
-      boeing_737/     foto_001.jpg  foto_002.jpg  ...
-      airbus_a320/    foto_001.jpg  ...
-      cessna_172/     foto_001.jpg  ...
-
-Las tres carpetas de ejemplo ya estan creadas: renombralas o borralas y crea las
-tuyas. Puedes usar cualquier numero de clases (minimo 2).
-
-
-ALTERNATIVA: particion ya hecha por ti
---------------------------------------
-Si prefieres decidir tu mismo que imagenes van a entrenamiento y cuales a
-prueba, usa esta estructura y el programa la respetara tal cual:
+El modelo decide si una foto ES UN AVION o NO LO ES. Por eso solo hay dos
+carpetas, y las dos ya estan creadas:
 
     data/
-      train/
-        boeing_737/   ...
-        airbus_a320/  ...
-      test/
-        boeing_737/   ...
-        airbus_a320/  ...
+      avion/       fotos de aviones de cualquier tipo
+      no_avion/    fotos de cualquier otra cosa
 
-Si NO existen las carpetas train/ y test/, el programa separa automaticamente
-el 20 % de las imagenes para prueba.
+En 'avion' va cualquier aeronave: comerciales, cazas, avionetas, helicopteros
+si se quiere, despegando, en tierra, en el aire, de cerca o de lejos.
 
-
-REQUISITOS DE LAS IMAGENES
---------------------------
-- Formatos: .jpg  .jpeg  .png  .bmp  .gif  .webp
-- Tamano: cualquiera. El programa las redimensiona a 96x96 pixeles.
-- Cantidad recomendada: al menos 100 imagenes por clase (minimo util ~50).
-  Con muy pocas imagenes el modelo memoriza y la matriz de confusion no
-  refleja nada real.
-- Procura un numero parecido de imagenes en cada clase.
+En 'no_avion' va todo lo demas: carros, gatos, perros, casas, personas,
+paisajes, comida, muebles... Mientras mas variado, mejor.
 
 
-DE DONDE SACAR IMAGENES
------------------------
-- Kaggle: buscar "aircraft classification", "military aircraft detection",
-  "FGVC-Aircraft".
-- FGVC-Aircraft (Universidad de Oxford): 10.000 imagenes, 100 modelos de avion.
-- Planespotters.net o JetPhotos, respetando siempre sus terminos de uso.
+LAS DOS REGLAS QUE IMPORTAN
+---------------------------
+
+1) MISMA CANTIDAD EN LAS DOS CARPETAS
+
+   Si se ponen 500 aviones y 50 de otras cosas, la red aprende a contestar
+   "avion" siempre y aun asi acierta el 90 % de las veces. El accuracy sale
+   altisimo pero el modelo no sirve para nada.
+
+   El notebook avisa si una carpeta tiene mas del doble que la otra.
+
+2) QUE 'no_avion' SEA VARIADO
+
+   Si solo se ponen gatos, la red aprende a distinguir "avion" de "gato".
+   Al probarla con un carro no va a saber que hacer.
+
+   Conviene mezclar: vehiculos, animales, edificios, personas, objetos.
 
 
-PROBAR SIN IMAGENES
--------------------
-Para verificar que todo funciona antes de conseguir las fotos:
+CANTIDAD RECOMENDADA
+--------------------
+Al menos 100 imagenes por carpeta. Con menos de ~50 la red memoriza las fotos
+en vez de aprender, y los resultados no significan nada.
 
-    python generar_demo.py
-    python clasificador_aviones.py --datos data_demo --epocas 15
+
+FORMATOS
+--------
+.jpg  .jpeg  .png  .bmp  .gif  .webp
+Cualquier tamano: el notebook las ajusta solas a 96x96.
+
+
+DE DONDE SACARLAS
+-----------------
+Aviones : Kaggle ("aircraft classification"), FGVC-Aircraft de Oxford,
+          Planespotters o JetPhotos respetando sus terminos de uso.
+No avion: CIFAR-10, Caltech-101, o cualquier carpeta de fotos personales.
